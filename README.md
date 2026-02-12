@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Carlos Morett | Personal Website
 
-## Getting Started
+A custom-built personal site focused on research, entrepreneurship, and social impact in water resilience, physics, and youth leadership.
 
-First, run the development server:
+![Website hero preview](public/images/carlos-presentation-un.jpg)
+
+## Highlights
+
+- Cinematic single-page portfolio with responsive layout and motion-aware animations.
+- Content-driven architecture (`src/content/profile.ts`) for easy profile updates.
+- Static export-ready Next.js configuration for simple hosting.
+- Clean typography and custom visual system with Google Fonts + handcrafted CSS.
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4 (imported and layered into custom CSS)
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 20+
+- npm 10+
+
+### Install
+
+```bash
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+### Static Preview (same as deployment output)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run preview
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### One-click Preview on Windows
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run `Preview-Website.bat` from the project root. It installs dependencies (if needed), builds the static export, then serves the site on port `3000`.
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+  app/
+    globals.css        # Visual system, layout, animation, responsive behavior
+    layout.tsx         # Font setup and metadata
+    page.tsx           # Main one-page UI
+  content/
+    profile.ts         # Centralized site content (bio, links, achievements)
+public/images/         # Portrait and project images
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Content Updates
+
+- Edit profile copy, links, metrics, and achievements in `src/content/profile.ts`.
+- Update SEO/meta fields in `src/app/layout.tsx`.
+- Replace or add image assets in `public/images/` and reference them from components.
+
+## Deployment Notes
+
+The project is configured for static export in `next.config.ts`:
+
+- `output: "export"`
+- `images.unoptimized: true`
+- `trailingSlash: true`
+
+This makes it suitable for static hosts (GitHub Pages, Netlify static publish, S3/CloudFront, etc.).
